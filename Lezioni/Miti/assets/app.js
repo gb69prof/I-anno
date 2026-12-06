@@ -36,7 +36,7 @@ updateHome();
 $('#search')?.addEventListener('input',ev=>{const term=ev.target.value.toLocaleLowerCase('it').trim();let found=0;data.forEach(d=>{const match=(d.title+' '+d.subtitle+' '+d.summary+' '+d.question+' '+JSON.stringify(d.glossary)).toLocaleLowerCase('it').includes(term);const c=$('[data-card="'+d.id+'"]');if(c)c.hidden=!match;if(match)found++;});$('#search-status').textContent=term?found+' lezioni trovate':'';});
 if(current){
  const s=getLesson(current.id);state.last=current.id;save();
- const allowed=['lettura','sintesi','saperi','lessico','test','laboratorio'];
+ const allowed=$$('.study-panel').map(p=>p.id);
  function panel(key,moveFocus=false){if(!allowed.includes(key))key='lettura';$$('.study-panel').forEach(p=>p.hidden=p.id!==key);$$('[data-panel]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.panel===key)));if(moveFocus){const p=$('#'+key);p.tabIndex=-1;p.focus({preventScroll:true});}}
  function fromHash(){const h=location.hash.slice(1);panel(allowed.includes(h)?h:'lettura');}
  $$('[data-panel]').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#'+b.dataset.panel);panel(b.dataset.panel,true);}));window.addEventListener('hashchange',fromHash);fromHash();

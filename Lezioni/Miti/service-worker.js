@@ -1,9 +1,18 @@
 /* Miti: cache isolated to this application and directory. */
 'use strict';
-const VERSION='2026-11-10-atridi-revisione-v3';
+const VERSION='2026-12-06-antigone-v1';
 const PREFIX='gbprof-miti-'+encodeURIComponent(new URL(self.registration.scope).pathname)+'-';
 const CACHE=PREFIX+VERSION;
 const FILES=[
+  "./assets/antigone/antigone-prima.docx",
+  "./assets/antigone/conflitto.svg",
+  "./assets/antigone/conseguenze.svg",
+  "./assets/antigone/famiglia.svg",
+  "./assets/antigone/gbprof-creonte-antigone.webp",
+  "./assets/antigone/la-tragedia-di-antigone.webp",
+  "./assets/antigone/legge-desiderio-morte.webp",
+  "./assets/antigone/lezione.css",
+  "./assets/antigone/stato-vs-coscienza.webp",
   "./",
   "./accessibilita.html",
   "./atridi/index.html",
