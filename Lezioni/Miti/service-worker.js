@@ -1,6 +1,6 @@
 /* Miti: cache isolated to this application and directory. */
 'use strict';
-const VERSION='2026-12-06-antigone-copertina-v2';
+const VERSION='2026-12-19-libro-v1';
 const PREFIX='gbprof-miti-'+encodeURIComponent(new URL(self.registration.scope).pathname)+'-';
 const CACHE=PREFIX+VERSION;
 const FILES=[
